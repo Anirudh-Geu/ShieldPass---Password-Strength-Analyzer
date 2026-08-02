@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS passwords (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  hash TEXT NOT NULL UNIQUE,
+  created_at TEXT DEFAULT (datetime('now'))
+);

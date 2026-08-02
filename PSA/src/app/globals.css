@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen overflow-x-hidden;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(244, 98%, 45%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(260, 95%, 45%, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(220, 90%, 45%, 0.15) 0px, transparent 50%);
+}
+
+/* Custom Scrollbar for modern dashboards */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
+
+/* Animations and keyframes */
+@keyframes shieldFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ringSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom glass container utilities */
+.glass-panel {
+  @apply backdrop-blur-xl bg-slate-900/35 border border-slate-800/80 shadow-xl transition-all duration-300;
+}
+
+.glass-panel-hover:hover {
+  @apply border-slate-700/80 bg-slate-900/45 shadow-2xl shadow-indigo-500/5;
+}
+
+.glass-input {
+  @apply bg-slate-950/80 border border-slate-800 text-slate-100 placeholder:text-slate-600 focus:border-indigo-500/80 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all duration-200;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-indigo-300;
+}
+
+.animate-shield-float {
+  animation: shieldFloat 4s ease-in-out infinite;
+}
+
+.animate-ring-spin {
+  animation: ringSpin 25s linear infinite;
+}
+
